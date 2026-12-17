@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Generator | CollegeMate AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080d1b;
+            --panel: #111a2e;
+            --panel-light: #19253d;
+            --border: rgba(255,255,255,.09);
+            --text: #f3f6ff;
+            --muted: #929db5;
+            --blue: #5578ff;
+            --purple: #9065ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(75,95,220,.17), transparent 35%),
+                radial-gradient(ellipse at 90% 85%, rgba(130,75,220,.12), transparent 35%),
+                var(--bg);
+        }
+
+        .navbar {
+            min-height: 76px;
+            padding: 0 5%;
+            background: rgba(8,13,27,.85);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg,var(--blue),var(--purple));
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-name span { color: #9aaaff; }
+
+        .back-link {
+            color: #b5bfd4;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: white;
+            background: var(--panel-light);
+        }
+
+        .main-wrapper {
+            max-width: 1050px;
+            margin: auto;
+            padding: 38px 20px 30px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border: 1px solid rgba(120,145,255,.22);
+            background: rgba(85,120,255,.09);
+            color: #aabaff;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 16px 0 8px;
+            font-size: clamp(28px,4vw,40px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .main-card {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(17,26,46,.91);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,.25);
+        }
+
+        .card-heading {
+            padding: 22px 26px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .heading-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg,#5578ff,#9065ff);
+            font-size: 19px;
+        }
+
+        .card-heading h2 {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 4px;
+        }
+
+        .card-heading p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .card-content { padding: 27px; }
+
+        .form-label {
+            color: #dce4f6;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-control, .form-select {
+            min-height: 48px;
+            background-color: #17233a;
+            color: white;
+            border: 1px solid rgba(140,155,200,.18);
+            border-radius: 11px;
+            font-size: 13px;
+            padding: 12px 14px;
+        }
+
+        .form-control::placeholder { color: #75839e; }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #17233a;
+            color: white;
+            border-color: #718bff;
+            box-shadow: 0 0 0 3px rgba(85,120,255,.12);
+        }
+
+        .form-select option {
+            background: #17233a;
+            color: white;
+        }
+
+        .primary-btn {
+            min-height: 49px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(110deg,#5578ff,#9065ff);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .primary-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(85,120,255,.25);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 26px 0;
+        }
+
+        .quiz-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .quiz-topline h3 {
+            font-size: 19px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .question-count {
+            color: #b6c3ff;
+            background: rgba(85,120,255,.13);
+            border: 1px solid rgba(120,145,255,.2);
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .question-card {
+            padding: 21px;
+            margin-bottom: 17px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(255,255,255,.025);
+            transition: .2s;
+        }
+
+        .question-card:focus-within {
+            border-color: rgba(120,145,255,.45);
+        }
+
+        .question-number {
+            color: #9eafff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 11px;
+        }
+
+        .question-title {
+            color: #f0f3fc;
+            font-size: 14px;
+            line-height: 1.65;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .answer-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px 14px;
+            margin-bottom: 9px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 10px;
+            background: #17233a;
+            color: #c9d2e5;
+            font-size: 12px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: .18s;
+        }
+
+        .answer-option:last-child { margin-bottom: 0; }
+
+        .answer-option:hover {
+            border-color: rgba(120,145,255,.4);
+            background: #202d49;
+        }
+
+        .answer-option:has(input:checked) {
+            border-color: #718bff;
+            background: rgba(85,120,255,.13);
+            color: white;
+        }
+
+        .answer-option input {
+            margin-top: 2px;
+            accent-color: #718bff;
+            flex: 0 0 auto;
+        }
+
+        .submit-btn {
+            min-height: 51px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(110deg,#13b987,#0e9eae);
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(19,185,135,.18);
+        }
+
+        .alert {
+            border-radius: 11px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            color: #ffb8c0;
+            background: rgba(220,53,69,.12);
+            border: 1px solid rgba(220,53,69,.25);
+        }
+
+        .helper-note {
+            text-align: center;
+            color: #78859e;
+            font-size: 10px;
+            margin-top: 15px;
+        }
+
+        .footer-text {
+            padding: 22px 0 5px;
+            text-align: center;
+            color: #68758e;
+            font-size: 11px;
+        }
+
+        @media(max-width:600px) {
+            .navbar { min-height: 65px; padding: 0 16px; }
+            .brand-name { font-size: 16px; }
+            .main-wrapper { padding: 27px 12px 20px; }
+            .card-heading { padding: 18px; }
+            .card-content { padding: 18px; }
+            .question-card { padding: 16px; }
+            .quiz-topline { align-items: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar d-flex align-items-center justify-content-between">
+    <a href="/" class="d-flex align-items-center gap-2 text-decoration-none text-white">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div class="brand-name">CollegeMate <span>AI</span></div>
+    </a>
+
+    <a href="/" class="back-link">
+        <i class="bi bi-arrow-left me-1"></i> Dashboard
+    </a>
+</nav>
+
+<main class="main-wrapper">
+
+    <section class="page-heading">
+        <div class="eyebrow">
+            <i class="bi bi-stars"></i> AI-Powered Assessment
+        </div>
+        <h1>Test Your Knowledge</h1>
+        <p>Create personalized quizzes and challenge yourself with AI-generated questions.</p>
+    </section>
+
+    <section class="main-card">
+
+        <div class="card-heading">
+            <div class="heading-icon">
+                <i class="bi bi-patch-question-fill"></i>
+            </div>
+            <div>
+                <h2>AI Quiz Generator</h2>
+                <p>Customize your quiz and start learning.</p>
+            </div>
+        </div>
+
+        <div class="card-content">
+
+            <form method="POST" action="{{ url_for('quiz.quiz_home') }}">
+
+                <div class="mb-4">
+                    <label class="form-label">What topic do you want to practice?</label>
+                    <input
+                        type="text"
+                        name="topic"
+                        class="form-control"
+                        placeholder="Example: Machine Learning, DBMS, Python..."
+                        value="{{ topic or '' }}"
+                        required
+                    >
+                </div>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Difficulty Level</label>
+                        <select name="difficulty" class="form-select">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Number of Questions</label>
+                        <select name="count" class="form-select">
+                            <option value="5">5 Questions</option>
+                            <option value="10">10 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="20">20 Questions</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn primary-btn w-100">
+                    <i class="bi bi-stars me-2"></i> Generate My Quiz
+                </button>
+
+            </form>
+
+            {% if error %}
+            <div class="alert alert-danger mt-4 mb-0">
+                <i class="bi bi-exclamation-circle me-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            {% if questions %}
+            <div class="section-divider"></div>
+
+            <div class="quiz-topline">
+                <div>
+                    <h3>Your Quiz</h3>
+                    <div class="text-secondary small mt-1" style="font-size:11px;">
+                        Select one answer for every question.
+                    </div>
+                </div>
+
+                <span class="question-count">
+                    <i class="bi bi-list-check me-1"></i>
+                    {{ questions|length }} Questions
+                </span>
+            </div>
+
+            <form method="POST" action="{{ url_for('quiz.quiz_submit') }}">
+
+                {% for q in questions %}
+                {% set q_index = loop.index0 %}
+
+                <div class="question-card">
+
+                    <div class="question-number">
+                        Question {{ q_index + 1 }}
+                    </div>
+
+                    <h4 class="question-title">
+                        {{ q.question }}
+                    </h4>
+
+                    {% for key, value in q.options.items() %}
+                    <label class="answer-option">
+                        <input
+                            class="form-check-input"
+                            type="radio"
+                            name="answer_{{ q_index }}"
+                            value="{{ key }}"
+                            required
+                        >
+                        <span>
+                            <strong>{{ key }}.</strong> {{ value }}
+                        </span>
+                    </label>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+                <button type="submit" class="btn submit-btn w-100 mt-2">
+                    <i class="bi bi-check2-circle me-2"></i> Submit My Answers
+                </button>
+
+                <div class="helper-note">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Review your answers before submitting.
+                </div>
+
+            </form>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <div class="footer-text">
+        © 2026 CollegeMate AI · Learn smarter. Test better.
+    </div>
+
+</main>
+
+</body>
+</html>

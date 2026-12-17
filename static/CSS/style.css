@@ -1,0 +1,42 @@
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(120deg, #1d4ed8, #6366f1);
+    color: white;
+    padding-top: 100px !important;
+    padding-bottom: 100px !important;
+}
+
+/* Feature Cards */
+.feature-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+}
+
+/* Feature Icons */
+.feature-icon {
+    font-size: 45px;
+    color: #2563eb;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+/* Footer */
+footer {
+    margin-top: 20px;
+}

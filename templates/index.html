@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollegeMate AI | Smart Learning Platform</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #10152b;
+            --blue: #536dfe;
+            --purple: #8957ff;
+            --text: #202944;
+            --muted: #8490a8;
+            --surface: #ffffff;
+            --background: #f5f7fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            margin: 0;
+        }
+
+        .navbar {
+            background: rgba(16, 21, 43, 0.97);
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .brand-icon {
+            background: linear-gradient(135deg, #536dfe, #a45bff);
+            padding: 9px 11px;
+            border-radius: 11px;
+            margin-right: 8px;
+        }
+
+        .navbar .nav-link {
+            color: #c4cbe0;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        .navbar .nav-link:hover {
+            color: white;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(110deg, #536dfe, #8957ff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 22px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-gradient:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(83,109,254,0.3);
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(143, 93, 255, .35), transparent 30%),
+                radial-gradient(circle at 15% 90%, rgba(67, 111, 255, .25), transparent 35%),
+                linear-gradient(120deg, #10152b, #1c2450);
+            color: white;
+            padding: 85px 0 105px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.17);
+            padding: 9px 16px;
+            border-radius: 30px;
+            color: #d9d6ff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 61px);
+            line-height: 1.15;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-top: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #83a0ff, #c59aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #b8c0dc;
+            max-width: 580px;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-top: 20px;
+        }
+
+        .hero-visual {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-card {
+            width: min(100%, 390px);
+            padding: 28px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 22px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,.2);
+            transform: rotate(2deg);
+        }
+
+        .visual-icon {
+            width: 53px;
+            height: 53px;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #536dfe, #a45bff);
+            font-size: 25px;
+        }
+
+        .visual-line {
+            height: 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.15);
+            margin-top: 14px;
+        }
+
+        .visual-line.short {
+            width: 60%;
+        }
+
+        .stats-wrapper {
+            margin-top: -42px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #edf0f7;
+            padding: 23px;
+            border-radius: 17px;
+            box-shadow: 0 10px 35px rgba(31,45,85,.06);
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .section {
+            padding: 85px 0;
+        }
+
+        .section-label {
+            color: #647cff;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-heading {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .tool-card {
+            background: white;
+            border: 1px solid #edf0f7;
+            padding: 28px;
+            border-radius: 19px;
+            height: 100%;
+            transition: .3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(40,55,100,.10);
+            border-color: #d9ddff;
+        }
+
+        .tool-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            font-size: 25px;
+            margin-bottom: 22px;
+        }
+
+        .tool-card h5 {
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .tool-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.8;
+            min-height: 48px;
+        }
+
+        .tool-link {
+            color: #536dfe;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .tool-link:hover {
+            color: #8957ff;
+        }
+
+        .about-panel {
+            background: white;
+            border: 1px solid #edf0f7;
+            border-radius: 22px;
+            padding: 40px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 13px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .benefit i {
+            color: #536dfe;
+            font-size: 21px;
+        }
+
+        .cta {
+            background: linear-gradient(110deg, #18214b, #443b91);
+            border-radius: 22px;
+            padding: 45px;
+            color: white;
+        }
+
+        footer {
+            background: #10152b;
+            color: #aeb7d1;
+            padding: 30px 0;
+            font-size: 13px;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                padding: 65px 0 85px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-visual {
+                margin-top: 35px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .about-panel, .cta {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            <span class="brand-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            CollegeMate AI
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#tools">AI Tools</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+            </ul>
+
+            <a href="#tools" class="btn btn-gradient ms-lg-3 mt-3 mt-lg-0">
+                Get Started <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+                <span class="hero-badge">
+                    <i class="bi bi-stars me-2"></i>
+                    YOUR PERSONAL AI LEARNING COMPANION
+                </span>
+
+                <h1>
+                    Study Smarter.<br>
+                    Learn Faster.<br>
+                    <span class="gradient-text">Achieve More.</span>
+                </h1>
+
+                <p>
+                    Your all-in-one AI academic assistant.
+                    Ask questions, summarize study materials,
+                    generate quizzes and interact with your documents.
+                    Make every study session more productive.
+                </p>
+
+                <div class="mt-4">
+                    <a href="#tools" class="btn btn-gradient me-2">
+                        Explore AI Tools
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="{{ url_for('document_chat.document_chat_home') }}"
+                       class="btn btn-outline-light rounded-3 px-4 py-3">
+                        Try Document AI
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="visual-icon">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1 fw-bold">CollegeMate AI</h6>
+                                <small class="text-white-50">Your AI Study Assistant</small>
+                            </div>
+                        </div>
+
+                        <div class="bg-white bg-opacity-10 rounded-3 p-3">
+                            <small class="text-white-50">AI Assistant</small>
+                            <p class="mb-0 mt-2 small">
+                                Hello! Ready to make learning easier?
+                                Ask me anything about your studies.
+                            </p>
+                        </div>
+
+                        <div class="visual-line"></div>
+                        <div class="visual-line short"></div>
+
+                        <div class="d-flex gap-2 mt-4 flex-wrap">
+                            <span class="badge bg-primary p-2">AI Chat</span>
+                            <span class="badge bg-success p-2">Summaries</span>
+                            <span class="badge bg-warning text-dark p-2">Quizzes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="container stats-wrapper">
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-file-earmark-pdf"></i>
+                </div>
+                <div class="stat-number" id="documentCount">0</div>
+                <div class="stat-label">Uploaded Documents</div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+                <div class="stat-number" id="questionCount">0</div>
+                <div class="stat-label">Questions Asked</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AI TOOLS -->
+<section class="section" id="tools">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">POWERFUL AI FEATURES</span>
+            <h2 class="section-heading mt-2">Everything You Need to Learn</h2>
+            <p class="section-description mt-2">
+                One platform. Multiple intelligent tools. Better learning.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="tool-card">
+                    <div class="tool-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <h5>AI Chatbot</h5>
+                    <p>
+                        Ask academic questions and get
+                        intelligent explanations from AI.
+                    </p>
+                    <a href="{{ url_for('chat') }}" class="tool-link">
+                        Start Chatting <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="tool-card">
+                    <div class="tool-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+                    <h5>Notes Summarizer</h5>
+                    <p>
+                        Turn lengthy study materials
+                        into clear, easy-to-understand summaries.
+                    </p>
+                    <a href="{{ url_for('summarizer') }}" class="tool-link">
+                        Summarize Notes <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="tool-card">
+                    <div class="tool-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-patch-question"></i>
+                    </div>
+                    <h5>Quiz Generator</h5>
+                    <p>
+                        Create AI-powered multiple-choice quizzes
+                        and test your knowledge.
+                    </p>
+                    <a href="{{ url_for('quiz.quiz_home') }}" class="tool-link">
+                        Generate Quiz <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="tool-card">
+                    <div class="tool-icon bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </div>
+                    <h5>Document Assistant</h5>
+                    <p>
+                        Upload PDF or DOCX files, ask questions
+                        and generate exam preparation notes.
+                    </p>
+                    <a href="{{ url_for('document_chat.document_chat_home') }}"
+                       class="tool-link">
+                        Open Assistant <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="pb-5" id="about">
+    <div class="container">
+        <div class="about-panel">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6">
+                    <span class="section-label">WHY COLLEGEMATE AI?</span>
+                    <h2 class="section-heading mt-3">
+                        Your studies, powered by intelligence.
+                    </h2>
+                    <p class="section-description mt-3">
+                        CollegeMate AI combines artificial intelligence
+                        with academic learning tools to help students
+                        understand concepts, prepare for examinations
+                        and manage study materials more effectively.
+                    </p>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="benefit">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            <strong>Learn with AI</strong>
+                            <div class="section-description">Get help understanding academic topics.</div>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            <strong>Prepare for Exams</strong>
+                            <div class="section-description">Create summaries, quizzes and revision material.</div>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div>
+                            <strong>Study Your Documents</strong>
+                            <div class="section-description">Interact with your own uploaded learning materials.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="pb-5">
+    <div class="container">
+        <div class="cta text-center">
+            <h2 class="fw-bold">Ready to Study Smarter?</h2>
+            <p class="text-white-50 mt-3">
+                Start using your AI-powered learning tools today.
+            </p>
+            <a href="#tools" class="btn btn-light rounded-3 px-4 py-3 fw-bold mt-2">
+                Explore CollegeMate AI
+                <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container d-flex flex-wrap justify-content-between gap-3">
+        <div>
+            <i class="bi bi-mortarboard-fill me-2"></i>
+            <strong>CollegeMate AI</strong>
+        </div>
+        <div>
+            © <span id="footer-year"></span> CollegeMate AI | MCA Mini Project
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.getElementById("footer-year").textContent =
+    new Date().getFullYear();
+
+async function loadDashboardStats() {
+    try {
+        const response = await fetch("/api/dashboard/stats");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Unable to load dashboard statistics.");
+        }
+
+        document.getElementById("documentCount").textContent = data.documents;
+        document.getElementById("questionCount").textContent = data.questions;
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadDashboardStats);
+</script>
+
+</body>
+</html>

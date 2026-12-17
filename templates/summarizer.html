@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Notes Studio | CollegeMate AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080d1b;
+            --panel: #111a2e;
+            --panel-light: #19253d;
+            --border: rgba(255,255,255,.09);
+            --text: #f3f6ff;
+            --muted: #929db5;
+            --blue: #5578ff;
+            --purple: #9065ff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(75,95,220,.17), transparent 35%),
+                radial-gradient(ellipse at 90% 85%, rgba(130,75,220,.12), transparent 35%),
+                var(--bg);
+        }
+
+        .navbar {
+            min-height: 76px;
+            padding: 0 5%;
+            background: rgba(8,13,27,.85);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg,var(--blue),var(--purple));
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-name span { color: #9aaaff; }
+
+        .back-link {
+            color: #b5bfd4;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: white;
+            background: var(--panel-light);
+        }
+
+        .main-wrapper {
+            max-width: 1120px;
+            margin: auto;
+            padding: 38px 20px 30px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 13px;
+            border: 1px solid rgba(120,145,255,.22);
+            background: rgba(85,120,255,.09);
+            color: #aabaff;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h1 {
+            margin: 16px 0 8px;
+            font-size: clamp(28px,4vw,40px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .studio-card {
+            min-width: 0;
+            background: rgba(17,26,46,.91);
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            overflow: hidden;
+            box-shadow: 0 20px 65px rgba(0,0,0,.2);
+        }
+
+        .card-heading {
+            min-height: 75px;
+            padding: 17px 21px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .heading-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#5578ff,#9065ff);
+            font-size: 19px;
+        }
+
+        .card-heading h2 {
+            margin: 0 0 4px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .card-heading p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .card-content { padding: 21px; }
+
+        .section-label {
+            color: #dce4f6;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        #notes {
+            width: 100%;
+            min-height: 260px;
+            resize: vertical;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(140,155,200,.18);
+            background: #17233a;
+            color: white;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            line-height: 1.8;
+            transition: .2s;
+        }
+
+        #notes::placeholder { color: #75839e; }
+
+        #notes:focus {
+            border-color: #718bff;
+            box-shadow: 0 0 0 3px rgba(85,120,255,.1);
+        }
+
+        .editor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            color: #75839e;
+            font-size: 10px;
+        }
+
+        .divider-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #7e8ba5;
+            font-size: 10px;
+            font-weight: 700;
+            margin: 21px 0;
+        }
+
+        .divider-label::before,
+        .divider-label::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .upload-zone {
+            min-height: 120px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed rgba(125,147,255,.4);
+            border-radius: 13px;
+            background: rgba(85,120,255,.045);
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: #8ca0ff;
+            background: rgba(85,120,255,.11);
+        }
+
+        .upload-zone i {
+            font-size: 25px;
+            color: #9caeff;
+            margin-bottom: 9px;
+        }
+
+        .upload-zone strong {
+            font-size: 12px;
+            color: #dce4f6;
+        }
+
+        .upload-zone span {
+            margin-top: 5px;
+            color: #8390a9;
+            font-size: 10px;
+        }
+
+        #documentFile { display: none; }
+
+        .file-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 12px;
+            margin-top: 12px;
+            border-radius: 10px;
+            background: #1a2942;
+            border: 1px solid var(--border);
+        }
+
+        .file-info i {
+            color: #a7b6ff;
+            font-size: 18px;
+        }
+
+        .file-name {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #dce4f6;
+            font-size: 11px;
+        }
+
+        .remove-file {
+            color: #aeb9ce;
+            background: transparent;
+            border: none;
+            font-size: 17px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(110deg,#5578ff,#9065ff);
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .generate-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(85,120,255,.25);
+        }
+
+        .generate-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .output-content {
+            min-height: 425px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 21px;
+        }
+
+        .output-content::-webkit-scrollbar { width: 5px; }
+        .output-content::-webkit-scrollbar-thumb {
+            background: #34415e;
+            border-radius: 10px;
+        }
+
+        .empty-state {
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .empty-icon {
+            width: 67px;
+            height: 67px;
+            display: grid;
+            place-items: center;
+            border-radius: 20px;
+            background: rgba(85,120,255,.12);
+            color: #a4b4ff;
+            font-size: 27px;
+            margin-bottom: 17px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            max-width: 250px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        #summary {
+            color: #dce4f6;
+            font-size: 12px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .result-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #a9b9ff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-bottom: 17px;
+        }
+
+        .loading-state {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #b5c2e0;
+            font-size: 12px;
+        }
+
+        .spinner {
+            width: 19px;
+            height: 19px;
+            border: 2px solid rgba(150,170,255,.2);
+            border-top-color: #9aabff;
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+        }
+
+        .alert-message {
+            display: none;
+            margin-top: 15px;
+            padding: 11px 13px;
+            border: 1px solid rgba(220,53,69,.25);
+            background: rgba(220,53,69,.1);
+            color: #ffb8c0;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        .footer-text {
+            padding: 24px 0 5px;
+            text-align: center;
+            color: #68758e;
+            font-size: 11px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media(max-width:800px) {
+            .workspace { grid-template-columns: 1fr; }
+            .output-content { min-height: 300px; }
+            .empty-state { min-height: 260px; }
+        }
+
+        @media(max-width:600px) {
+            .navbar { min-height: 65px; padding: 0 16px; }
+            .brand-name { font-size: 16px; }
+            .main-wrapper { padding: 27px 12px 20px; }
+            .card-content { padding: 16px; }
+            .card-heading { padding: 15px 17px; }
+            #notes { min-height: 220px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar d-flex align-items-center justify-content-between">
+    <a href="/" class="d-flex align-items-center gap-2 text-decoration-none text-white">
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div class="brand-name">CollegeMate <span>AI</span></div>
+    </a>
+
+    <a href="/" class="back-link">
+        <i class="bi bi-arrow-left me-1"></i> Dashboard
+    </a>
+</nav>
+
+<main class="main-wrapper">
+
+    <section class="page-heading">
+        <div class="eyebrow">
+            <i class="bi bi-stars"></i> AI-Powered Study Tool
+        </div>
+        <h1>Turn Notes Into Knowledge</h1>
+        <p>Transform lengthy study material into clear, easy-to-understand summaries.</p>
+    </section>
+
+    <section class="workspace">
+
+        <!-- Input panel -->
+        <div class="studio-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <div>
+                    <h2>Your Study Material</h2>
+                    <p>Paste your notes or upload a document.</p>
+                </div>
+            </div>
+
+            <div class="card-content">
+
+                <div class="section-label">
+                    <i class="bi bi-text-paragraph me-2"></i>Paste Your Notes
+                </div>
+
+                <textarea
+                    id="notes"
+                    placeholder="Paste your class notes, textbook content, or study material here..."
+                ></textarea>
+
+                <div class="editor-footer">
+                    <span><i class="bi bi-pencil me-1"></i> Text editor</span>
+                    <span id="wordCount">0 words</span>
+                </div>
+
+                <div class="divider-label">OR UPLOAD A DOCUMENT</div>
+
+                <label for="documentFile" class="upload-zone" id="uploadZone">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <strong>Click to upload your study material</strong>
+                    <span>Supported formats: PDF and DOCX</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="documentFile"
+                    accept=".pdf,.docx"
+                >
+
+                <div class="file-info" id="fileInfo">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <div class="file-name" id="fileName"></div>
+                    <button type="button" class="remove-file" id="removeFileBtn" title="Remove file">
+                        <i class="bi bi-x-circle"></i>
+                    </button>
+                </div>
+
+                <button type="button" id="summarizeBtn" class="btn generate-btn">
+                    <i class="bi bi-stars me-2"></i> Generate Summary
+                </button>
+
+                <div class="alert-message" id="errorMessage"></div>
+
+            </div>
+        </div>
+
+        <!-- Output panel -->
+        <div class="studio-card">
+
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+                <div>
+                    <h2>Generated Summary</h2>
+                    <p>Your AI-powered study notes will appear here.</p>
+                </div>
+            </div>
+
+            <div class="output-content">
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <i class="bi bi-file-earmark-richtext"></i>
+                    </div>
+                    <h3>Your summary will appear here</h3>
+                    <p>
+                        Add your study notes or upload a PDF/DOCX document,
+                        then click Generate Summary.
+                    </p>
+                </div>
+
+                <div id="summary" style="display:none;"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer-text">
+        © 2026 CollegeMate AI · Learn smarter. Study better.
+    </div>
+
+</main>
+
+<script>
+    const notesInput = document.getElementById("notes");
+    const fileInput = document.getElementById("documentFile");
+    const summarizeBtn = document.getElementById("summarizeBtn");
+    const summaryDiv = document.getElementById("summary");
+    const emptyState = document.getElementById("emptyState");
+    const wordCount = document.getElementById("wordCount");
+    const fileInfo = document.getElementById("fileInfo");
+    const fileName = document.getElementById("fileName");
+    const removeFileBtn = document.getElementById("removeFileBtn");
+    const uploadZone = document.getElementById("uploadZone");
+    const errorMessage = document.getElementById("errorMessage");
+
+    // Update word count
+    notesInput.addEventListener("input", function() {
+        const words = notesInput.value.trim()
+            ? notesInput.value.trim().split(/\s+/).length
+            : 0;
+
+        wordCount.textContent = words + (words === 1 ? " word" : " words");
+    });
+
+    // Show selected file
+    fileInput.addEventListener("change", function() {
+        const file = fileInput.files[0];
+
+        if (file) {
+            fileName.textContent = file.name;
+            fileInfo.style.display = "flex";
+        } else {
+            fileInfo.style.display = "none";
+        }
+    });
+
+    // Remove selected file
+    removeFileBtn.addEventListener("click", function() {
+        fileInput.value = "";
+        fileInfo.style.display = "none";
+    });
+
+    // Drag and drop support
+    uploadZone.addEventListener("dragover", function(event) {
+        event.preventDefault();
+        uploadZone.classList.add("dragover");
+    });
+
+    uploadZone.addEventListener("dragleave", function() {
+        uploadZone.classList.remove("dragover");
+    });
+
+    uploadZone.addEventListener("drop", function(event) {
+        event.preventDefault();
+        uploadZone.classList.remove("dragover");
+
+        const file = event.dataTransfer.files[0];
+
+        if (!file) return;
+
+        const extension = file.name.split(".").pop().toLowerCase();
+
+        if (!["pdf", "docx"].includes(extension)) {
+            showError("Please upload a PDF or DOCX file.");
+            return;
+        }
+
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        fileInput.files = transfer.files;
+
+        fileName.textContent = file.name;
+        fileInfo.style.display = "flex";
+        errorMessage.style.display = "none";
+    });
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = "block";
+    }
+
+    // Generate summary using existing Flask APIs
+    summarizeBtn.addEventListener("click", async function() {
+
+        const notes = notesInput.value;
+        const file = fileInput.files[0];
+
+        if (!notes.trim() && !file) {
+            showError("Please enter notes or upload a file!");
+            return;
+        }
+
+        errorMessage.style.display = "none";
+        emptyState.style.display = "none";
+        summaryDiv.style.display = "none";
+
+        summarizeBtn.disabled = true;
+        summarizeBtn.innerHTML =
+            '<span class="spinner-border spinner-border-sm me-2"></span> Generating Summary...';
+
+        summaryDiv.style.display = "block";
+        summaryDiv.innerHTML = `
+            <div class="loading-state">
+                <div class="spinner"></div>
+                AI is analyzing your study material...
+            </div>
+        `;
+
+        try {
+            let response;
+
+            if (file) {
+                const formData = new FormData();
+                formData.append("file", file);
+
+                response = await fetch("/api/summarize/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+            } else {
+                response = await fetch("/api/summarize", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        notes: notes
+                    })
+                });
+            }
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to generate summary.");
+            }
+
+            if (data.success) {
+                summaryDiv.textContent = data.summary || "No summary was returned.";
+            } else {
+                throw new Error(data.error || "Unable to generate summary.");
+            }
+
+        } catch (error) {
+            summaryDiv.textContent = "";
+            summaryDiv.style.display = "none";
+            emptyState.style.display = "flex";
+            showError(error.message || "Something went wrong. Please try again.");
+            console.error(error);
+
+        } finally {
+            summarizeBtn.disabled = false;
+            summarizeBtn.innerHTML =
+                '<i class="bi bi-stars me-2"></i> Generate Summary';
+        }
+
+    });
+</script>
+
+</body>
+</html>

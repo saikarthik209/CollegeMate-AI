@@ -1,0 +1,7 @@
+Flask
+python-dotenv
+mysql-connector-python
+google-genai
+PyMuPDF
+python-docx
+pytest
